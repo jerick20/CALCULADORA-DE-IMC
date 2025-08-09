@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculadora de IMC</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Calculadora de IMC</h1>
+
+    <p class="info-text">
+      <strong>Información sobre el sobrepeso:</strong>
+      El sobrepeso puede causar la elevación de la concentración de colesterol total y de la presión arterial,
+      y aumentar el riesgo de sufrir la enfermedad arterial coronaria. La obesidad aumenta las probabilidades
+      de que se presenten otros factores de riesgo cardiovascular, en especial, presión arterial alta,
+      colesterol elevado y diabetes.
+      Es importante recordar que esta es una enfermedad crónica que se desarrolla debido a malos hábitos alimenticios, donde el exceso de grasa corporal actúa como desencadenante de diversas enfermedades. Esto se debe al consumo de productos ricos en sal, azúcar y grasas, los cuales carecen de valor nutricional y afectan negativamente nuestro bienestar.
+Conocer los valores nutricionales de los alimentos es clave para mantener un control sobre su ingesta. Sin embargo, además de esto, es fundamental estar al tanto de los riesgos y complicaciones asociados con la obesidad, los cuales pueden tener un impacto significativo en la salud.
+“La obesidad presenta muchas complicaciones cardiometabólicas, como la hipertensión arterial, diabetes mellitus, enfermedades hepáticas, dislipidemias, cáncer, osteoartritis, incontinencia urinaria y reflujo gastroesofágico”, comenta Camilo Domínguez, especialista en epidemiología y profesor de la Escuela de Medicina y Ciencias de la Salud.
+Además de estos problemas, también puede traducirse en “problemas con el sueño, alteraciones de la esfera mental, como depresión y ansiedad. También disminuye la calidad de vida de las personas y el bienestar social, ya que crea estigmas y discriminación”, argumenta Domínguez.
+La obesidad, un problema de salud pública y de poca información
+En Colombia, este es un problema de salud pública, pues según datos de la Encuesta Nacional de Situación Nutricional (ENSIN) de 2015, el 56.4% de los colombianos tenía exceso de peso y el 18.7% presentaba obesidad. Según la Organización Mundial de la Salud (OMS), las comidas ultraprocesadas y las bebidas azucaradas son desencadenantes de obesidad en Latinoamérica.    
+    </p>
+
+    <div class="form">
+      <div class="form-group">
+        <label for="peso">Peso (kg)</label>
+        <input id="peso" type="number" placeholder="Ej. 70" step="0.1" />
+      </div>
+
+      <div class="form-group">
+        <label for="altura">Altura (m)</label>
+        <input id="altura" type="number" placeholder="Ej. 1.75" step="0.01" />
+      </div>
+
+      <button id="calcularBtn">Calcular IMC</button>
+
+      <div id="resultado" class="resultado" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('calcularBtn').addEventListener('click', calcularIMC);
+
+    function calcularIMC() {
+      const peso = parseFloat(document.getElementById('peso').value);
+      const altura = parseFloat(document.getElementById('altura').value);
+      const resultado = document.getElementById('resultado');
+
+      if (isNaN(peso) || isNaN(altura) || peso <= 0 || altura <= 0) {
+        resultado.textContent = '⚠️ Por favor ingresa peso y altura válidos.';
+        resultado.className = 'resultado aviso';
+        return;
+      }
+
+      const imc = peso / (altura * altura);
+      let texto = '';
+      let clase = '';
+
+      if (imc < 18.5) {
+        texto = `Bajo peso 🟡 — IMC: ${imc.toFixed(1)}`;
+        clase = 'bajo';
+      } else if (imc >= 18.5 && imc < 25) {
+        texto = `Peso normal ✅ — IMC: ${imc.toFixed(1)}`;
+        clase = 'normal';
+      } else if (imc >= 25 && imc < 30) {
+        texto = `Sobrepeso ⚠️ — IMC: ${imc.toFixed(1)}`;
+        clase = 'sobrepeso';
+      } else {
+        texto = `Obesidad ❌ — IMC: ${imc.toFixed(1)}`;
+        clase = 'obesidad';
+      }
+
+      resultado.textContent = texto;
+      resultado.className = 'resultado ' + clase;
+    }
+  </script>
+</body>
+</html>
